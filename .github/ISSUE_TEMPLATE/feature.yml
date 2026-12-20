@@ -1,0 +1,102 @@
+name: Feature
+description: "Describe a bounded capability, its impacts and verification plan."
+title: "[FEATURE] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues first. Keep answers short, link verified sources and avoid repeating requirements.
+        Label assumptions and proposals. Use **TBD** for pending decisions, **Unknown** for missing facts and **N/A** with a reason for irrelevant fields.
+        Separate planned checks from observed results. Mark unverified claims **Not yet verified**. Use synthetic data only. Never post credentials or personal data.
+        Verify native links and project fields separately.
+  - type: input
+    id: parent-epic
+    attributes:
+      label: "Parent epic"
+      description: "Verify the epic number or URL and set the native parent separately."
+    validations:
+      required: true
+  - type: textarea
+    id: problem-and-outcome
+    attributes:
+      label: "Problem and desired outcome"
+      description: "Describe who has the problem and the outcome they need."
+    validations:
+      required: true
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: "Expected behavior"
+      description: "Describe functional behavior for normal and exceptional inputs."
+    validations:
+      required: true
+  - type: textarea
+    id: scope-and-exclusions
+    attributes:
+      label: "Scope and exclusions"
+      description: "Define the smallest useful change and what remains outside it."
+    validations:
+      required: true
+  - type: textarea
+    id: non-functional-requirements
+    attributes:
+      label: "Non-functional requirements"
+      description: "If applicable, list measurable constraints and their sources. Mark unapproved targets TBD."
+    validations:
+      required: false
+  - type: textarea
+    id: affected-components
+    attributes:
+      label: "Affected components"
+      description: "Identify the services or interfaces that must change."
+    validations:
+      required: true
+  - type: textarea
+    id: api-and-event-contract-impact
+    attributes:
+      label: "API and event contract impact"
+      description: "If contracts change, explain versioning, compatibility and migration."
+    validations:
+      required: false
+  - type: textarea
+    id: data-ownership-impact
+    attributes:
+      label: "Data ownership impact"
+      description: "If stored data changes, identify its owner, retention and migration needs."
+    validations:
+      required: false
+  - type: textarea
+    id: security-and-ai-considerations
+    attributes:
+      label: "Security and AI considerations"
+      description: "Assess permissions, sensitive data, model inputs and approval boundaries. Explain any N/A."
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: "Dependencies"
+      description: "Link confirmed blockers and their unblock conditions. Label uncertain links “Potential dependency”. Use “None identified” only after review."
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: "Acceptance criteria"
+      description: "For each condition, give an observable result and how to check it. Use only approved targets."
+    validations:
+      required: true
+  - type: textarea
+    id: testing-strategy
+    attributes:
+      label: "Testing strategy"
+      description: "Identify the test layer, fixtures and failures to simulate. Reference the criteria without repeating them."
+    validations:
+      required: true
+  - type: textarea
+    id: specification-references
+    attributes:
+      label: "Specification references"
+      description: "For significant changes, link the OpenSpec proposal before Ready. Mark a pending proposal TBD."
+    validations:
+      required: false

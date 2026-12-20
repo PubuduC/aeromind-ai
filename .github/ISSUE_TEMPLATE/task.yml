@@ -1,0 +1,67 @@
+name: Task
+description: "Plan a bounded change under an existing feature."
+title: "[TASK] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues first. Keep answers short, link verified sources and avoid repeating requirements.
+        Label assumptions and proposals. Use **TBD** for pending decisions, **Unknown** for missing facts and **N/A** with a reason for irrelevant fields.
+        Separate planned checks from observed results. Mark unverified claims **Not yet verified**. Use synthetic data only. Never post credentials or personal data.
+        Verify native links and project fields separately.
+  - type: input
+    id: parent-feature
+    attributes:
+      label: "Parent feature"
+      description: "Verify the feature number or URL and set the native parent separately."
+    validations:
+      required: true
+  - type: textarea
+    id: objective
+    attributes:
+      label: "Objective"
+      description: "Describe the single outcome this task contributes."
+    validations:
+      required: true
+  - type: textarea
+    id: implementation-scope
+    attributes:
+      label: "Implementation scope"
+      description: "Identify necessary edits and exclusions. Justify new dependencies or abstractions."
+    validations:
+      required: true
+  - type: textarea
+    id: affected-components
+    attributes:
+      label: "Affected components"
+      description: "Name the services, files or interfaces involved."
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: "Dependencies"
+      description: "Link confirmed blockers and their unblock conditions. Label uncertain links “Potential dependency”. Use “None identified” only after review."
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: "Acceptance criteria"
+      description: "For each condition, give an observable result and how to check it. Use only approved targets."
+    validations:
+      required: true
+  - type: textarea
+    id: verification-plan
+    attributes:
+      label: "Verification plan"
+      description: "Describe planned checks, expected results and failure cases. Record actual evidence after execution in the PR or completion update."
+    validations:
+      required: true
+  - type: textarea
+    id: documentation-impact
+    attributes:
+      label: "Documentation impact"
+      description: "Identify guidance that must change or explain why existing documentation remains accurate."
+    validations:
+      required: true

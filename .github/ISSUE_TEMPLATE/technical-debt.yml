@@ -1,0 +1,46 @@
+name: Technical Debt
+description: "Assess an evidenced limitation and the value of addressing it."
+title: "[DEBT] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues first. Keep answers short, link verified sources and avoid repeating requirements.
+        Label assumptions and proposals. Use **TBD** for pending decisions, **Unknown** for missing facts and **N/A** with a reason for irrelevant fields.
+        Separate planned checks from observed results. Mark unverified claims **Not yet verified**. Use synthetic data only. Never post credentials or personal data.
+        Verify native links and project fields separately.
+  - type: textarea
+    id: current-limitation
+    attributes:
+      label: "Current limitation"
+      description: "Provide a reproducible example, measurement or code reference for the limitation."
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: "Impact"
+      description: "Explain who is affected, the cost of deferral and why action is warranted now."
+    validations:
+      required: true
+  - type: textarea
+    id: proposed-improvement
+    attributes:
+      label: "Proposed improvement"
+      description: "Compare the smallest change with simpler alternatives and retaining the current design."
+    validations:
+      required: true
+  - type: textarea
+    id: compatibility-risks
+    attributes:
+      label: "Compatibility risks"
+      description: "Identify affected consumers, migration risk, mitigation and rollback options."
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: "Verification"
+      description: "Define an observable improvement and regression checks. Compare equivalent workloads for performance claims."
+    validations:
+      required: true

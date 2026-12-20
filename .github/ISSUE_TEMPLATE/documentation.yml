@@ -1,0 +1,39 @@
+name: Documentation
+description: "Identify a reader need and how to verify the guidance."
+title: "[DOC] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues first. Keep answers short, link verified sources and avoid repeating requirements.
+        Label assumptions and proposals. Use **TBD** for pending decisions, **Unknown** for missing facts and **N/A** with a reason for irrelevant fields.
+        Separate planned checks from observed results. Mark unverified claims **Not yet verified**. Use synthetic data only. Never post credentials or personal data.
+        Verify native links and project fields separately.
+  - type: textarea
+    id: target-audience
+    attributes:
+      label: "Target audience"
+      description: "Who needs this information and what should they be able to do?"
+    validations:
+      required: true
+  - type: textarea
+    id: affected-documents
+    attributes:
+      label: "Affected documents"
+      description: "Locate the authoritative source first. Prefer updating it and justify any new document."
+    validations:
+      required: true
+  - type: textarea
+    id: required-content
+    attributes:
+      label: "Required content"
+      description: "List essential changes. Link existing guidance directly and flag stale or conflicting claims."
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: "Validation"
+      description: "Check claims against implementation, follow links and test applicable commands. Identify expected results."
+    validations:
+      required: true

@@ -1,0 +1,53 @@
+name: Research Spike
+description: "Plan a time-limited investigation without presupposing a decision."
+title: "[SPIKE] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues first. Keep answers short, link verified sources and avoid repeating requirements.
+        Label assumptions and proposals. Use **TBD** for pending decisions, **Unknown** for missing facts and **N/A** with a reason for irrelevant fields.
+        Separate planned checks from observed results. Mark unverified claims **Not yet verified**. Use synthetic data only. Never post credentials or personal data.
+        Verify native links and project fields separately.
+  - type: textarea
+    id: research-question
+    attributes:
+      label: "Research question"
+      description: "State the decision and uncertainty the investigation should resolve."
+    validations:
+      required: true
+  - type: input
+    id: timebox
+    attributes:
+      label: "Scope and timebox"
+      description: "Define scope, exclusions and agreed duration. Mark an undecided duration TBD."
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: "Alternatives"
+      description: "List credible options, including the current approach when viable."
+    validations:
+      required: true
+  - type: textarea
+    id: decision-criteria
+    attributes:
+      label: "Decision criteria"
+      description: "Apply the same criteria to every option and consider trade-offs and contradictory evidence."
+    validations:
+      required: true
+  - type: textarea
+    id: evidence-sources
+    attributes:
+      label: "Evidence sources"
+      description: "Identify authoritative sources and planned experiments. Distinguish verified references from sources still needed."
+    validations:
+      required: true
+  - type: textarea
+    id: expected-output
+    attributes:
+      label: "Expected output"
+      description: "Specify a comparison, recommendation or ADR with limitations. Allow an inconclusive result when evidence is insufficient."
+    validations:
+      required: true

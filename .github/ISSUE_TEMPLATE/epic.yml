@@ -1,0 +1,102 @@
+name: Epic
+description: "Define a strategic outcome and how reviewers will assess it."
+title: "[EPIC] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues first. Keep answers short, link verified sources and avoid repeating requirements.
+        Label assumptions and proposals. Use **TBD** for pending decisions, **Unknown** for missing facts and **N/A** with a reason for irrelevant fields.
+        Separate planned checks from observed results. Mark unverified claims **Not yet verified**. Use synthetic data only. Never post credentials or personal data.
+        Verify native links and project fields separately.
+  - type: textarea
+    id: objective
+    attributes:
+      label: "Objective"
+      description: "State the intended outcome in one or two sentences."
+    validations:
+      required: true
+  - type: textarea
+    id: business-or-engineering-value
+    attributes:
+      label: "Business or engineering value"
+      description: "Explain who benefits and why this matters."
+    validations:
+      required: true
+  - type: input
+    id: phase
+    attributes:
+      label: "Phase"
+      description: "Use the roadmap phase number (0–6). Confirm it against the milestone."
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: "Scope"
+      description: "List the capabilities included in this epic."
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: "Out of scope"
+      description: "Name meaningful exclusions and where they belong."
+    validations:
+      required: true
+  - type: textarea
+    id: expected-deliverables
+    attributes:
+      label: "Expected deliverables"
+      description: "List tangible outputs. Leave the child issue inventory in GitHub sub-issues."
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: "Dependencies"
+      description: "Link confirmed blockers and their unblock conditions. Label uncertain links “Potential dependency”. Use “None identified” only after review."
+    validations:
+      required: true
+  - type: textarea
+    id: architecture-considerations
+    attributes:
+      label: "Architecture considerations"
+      description: "Identify service boundaries, contract changes and relevant architecture decisions."
+    validations:
+      required: true
+  - type: textarea
+    id: security-considerations
+    attributes:
+      label: "Security considerations"
+      description: "Identify sensitive operations, trust boundaries and required controls."
+    validations:
+      required: true
+  - type: textarea
+    id: risks-and-constraints
+    attributes:
+      label: "Risks and constraints"
+      description: "Prioritize material risks, constraints and unresolved decisions."
+    validations:
+      required: true
+  - type: textarea
+    id: success-measures
+    attributes:
+      label: "Success measures"
+      description: "Name the metric or observable outcome and evidence source. Mark undecided targets TBD."
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: "Acceptance criteria"
+      description: "For each condition, give an observable result and how to check it. Use only approved targets."
+    validations:
+      required: true
+  - type: textarea
+    id: related-documentation
+    attributes:
+      label: "Related documentation"
+      description: "Link authoritative requirements, decisions and applicable OpenSpec proposals."
+    validations:
+      required: false

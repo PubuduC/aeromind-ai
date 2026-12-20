@@ -1,0 +1,55 @@
+name: Bug
+description: "Report an observed defect using sanitized, reproducible evidence."
+title: "[BUG] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not report vulnerabilities publicly.** See [SECURITY.md](https://github.com/PubuduC/aeromind-ai/security/policy). If private reporting is unavailable, ask a maintainer for a private channel without disclosing details.
+
+        Search existing issues first. Keep answers short, link verified sources and avoid repeating requirements.
+        Label assumptions and proposals. Use **TBD** for pending decisions, **Unknown** for missing facts and **N/A** with a reason for irrelevant fields.
+        Separate planned checks from observed results. Mark unverified claims **Not yet verified**. Use synthetic data only. Never post credentials or personal data.
+        Verify native links and project fields separately.
+  - type: textarea
+    id: environment-and-version
+    attributes:
+      label: "Environment and version"
+      description: "Include verified versions and relevant configuration only. Mark missing details Unknown."
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction-steps
+    attributes:
+      label: "Reproduction steps"
+      description: "List observed steps with synthetic inputs. Mark unconfirmed steps Not yet verified."
+    validations:
+      required: true
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: "Expected behavior"
+      description: "Describe the intended result and cite the relevant requirement when known."
+    validations:
+      required: true
+  - type: textarea
+    id: actual-behavior
+    attributes:
+      label: "Actual behavior"
+      description: "Describe what happened. Include sanitized evidence when available. Label suspected causes as assumptions."
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: "Acceptance criteria"
+      description: "For each condition, give an observable result and how to check it. Use only approved targets."
+    validations:
+      required: true
+  - type: textarea
+    id: regression-testing
+    attributes:
+      label: "Regression testing"
+      description: "Describe the test that would expose the defect before the fix and pass afterward."
+    validations:
+      required: true
