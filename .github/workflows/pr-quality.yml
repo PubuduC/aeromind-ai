@@ -1,0 +1,90 @@
+name: PR quality
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-quality-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Validate title and commit subjects
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          pattern='^(feat|fix|chore|docs|refactor|test|perf|style|build|ci|revert)\([a-z0-9]+(-[a-z0-9]+)*\)!?: [^[:space:]].*$'
+          check_subject() {
+            if [[ ! "$1" =~ $pattern || "$1" == *. ]]; then
+              echo "Invalid $2. Use type(scope): short description without a trailing period."
+              exit 1
+            fi
+          }
+          check_subject "$PR_TITLE" "PR title"
+          subjects=$(git log --no-merges --format='%h %s' "$BASE_SHA..$HEAD_SHA")
+          while read -r sha subject; do
+            if [[ -n "$sha" ]]; then check_subject "$subject" "commit $sha"; fi
+          done <<< "$subjects"
+
+      - name: Check GitHub YAML and issue forms
+        run: |
+          ruby -ryaml - <<'RUBY'
+          Dir['.github/**/*.{yml,yaml}'].each do |file|
+            doc = YAML.safe_load(File.read(file))
+            next unless file.start_with?('.github/ISSUE_TEMPLATE/')
+            next if File.basename(file) == 'config.yml'
+            %w[name description].each { |key| abort "#{file}: missing #{key}" if doc[key].to_s.strip.empty? }
+            fields = doc.fetch('body').reject { |item| item['type'] == 'markdown' }
+            ids = fields.map { |field| field['id'] }
+            abort "#{file}: missing or duplicate field IDs" if ids.empty? || ids.uniq != ids
+            fields.each do |field|
+              attrs = field.fetch('attributes')
+              valid = field['id'].to_s.match?(/\A[a-zA-Z0-9_-]+\z/) &&
+                %w[label description].all? { |key| !attrs[key].to_s.strip.empty? } &&
+                [true, false].include?(field.dig('validations', 'required'))
+              abort "#{file}: invalid field #{field['id']}" unless valid
+            end
+          end
+          RUBY
+
+      - name: Check local Markdown file links
+        run: |
+          python3 - <<'PY'
+          import re, subprocess
+          from pathlib import Path
+          from urllib.parse import unquote, urlsplit
+
+          root = Path.cwd()
+          missing = []
+          paths = subprocess.check_output(['git', 'ls-files', '-z', '--', '*.md']).decode().split('\0')
+          for name in filter(None, paths):
+              doc = Path(name)
+              for link in re.findall(r'\]\(([^\s)]+)', doc.read_text()):
+                  url = urlsplit(link)
+                  if url.scheme or url.netloc or not url.path:
+                      continue
+                  base = root if url.path.startswith('/') else doc.parent
+                  target = (base / unquote(url.path).lstrip('/')).resolve()
+                  if not target.is_relative_to(root) or not target.exists():
+                      missing.append((name, link))
+          if missing:
+              raise SystemExit(f'Missing or out-of-tree links: {missing!r}')
+          PY
+
+      - name: Lint tracked Markdown
+        run: git ls-files -z -- '*.md' | xargs -0 npx --yes --ignore-scripts markdownlint-cli2@0.18.1

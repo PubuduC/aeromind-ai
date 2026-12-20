@@ -1,3 +1,5 @@
+<!-- markdownlint-disable-file MD041 -->
+
 ## Summary
 
 Lead with the outcome and any blocking risk or decision. Summarize the change without copying the issue. Identify unresolved assumptions and their impact.

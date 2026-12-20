@@ -93,3 +93,17 @@ Link the issue and relevant specifications in the [PR template](../../.github/PU
 Request review and resolve feedback. Require applicable checks before merging. Prefer squash merges and avoid direct pushes to main. Branch protection and required checks are recommended settings pending configuration.
 
 Agents need explicit authorization to commit, push, open a PR or merge it. Implementation approval alone covers none of these actions.
+
+## Automated PR review
+
+The [PR quality workflow](../../.github/workflows/pr-quality.yml) checks PRs targeting main when opened, reopened, updated, edited or marked ready. Use a Conventional Commit subject for the PR title and each non-merge commit. The workflow checks subject syntax, tracked Markdown, local inline file links, GitHub YAML and issue form structure. It does not verify external URLs or GitHub rendering.
+
+To reproduce the Markdown check with Node.js 22 or newer, run the following in Bash from the repository root.
+
+```bash
+git ls-files -z -- '*.md' | xargs -0 npx --yes --ignore-scripts markdownlint-cli2@0.18.1
+```
+
+Codex review runs separately from Actions. Enable the repository in [Codex review settings](https://chatgpt.com/settings/code-review) and select automatic reviews for the intended PRs. Check the trigger for subsequent pushes. If the current revision has no review underway, comment `@codex review` once on the PR. Check for a reaction or review before assuming the integration is active.
+
+Use the [review rules](../../AGENTS.md#code-review-rules) to assess findings. Resolve confirmed blockers and rerun affected checks. A maintainer reviews the evidence and decides whether to merge. This workflow does not change branch protections or grant approval.
