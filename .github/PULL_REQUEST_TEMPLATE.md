@@ -1,6 +1,6 @@
 ## Summary
 
-Lead with the outcome and any blocking risk or decision. Explain the problem and solution briefly.
+Lead with the outcome and any blocking risk or decision. Summarize the change without copying the issue. Identify unresolved assumptions and their impact.
 
 <!-- Keep Summary, Related issues, Testing and verification, and the checklist. Remove other sections when irrelevant. Explain any skipped check that affects confidence. -->
 
@@ -34,7 +34,7 @@ Cover authorization, approvals, sensitive data handling and relevant AI evaluati
 
 ## Testing and verification
 
-List commands, outcomes, skipped checks and remaining risks. For fixes, include evidence the check detects the defect or explain why reproduction was unavailable.
+Separate expected outcomes from observed results. List commands run, failures, skipped checks and remaining risks. Support performance claims with comparable baseline and post-change measurements. For fixes, include evidence the check detects the defect or explain why reproduction was unavailable.
 
 ## Screenshots or demonstration
 
@@ -50,7 +50,7 @@ Explain rollout dependencies and recovery steps.
 
 ## Definition of Done checklist
 
-- [ ] Scope and acceptance criteria have supporting evidence.
+- [ ] I reviewed the diff for unrelated changes and verified each claimed outcome against evidence.
 - [ ] I checked any AI-assisted work against the quality guide in `docs/04-ai-engineering/ai-content-quality.md` and verified its claims and references.
 - [ ] Applicable tests, linting and compatibility checks pass.
 - [ ] Security, service boundaries and AI impacts are reviewed.
