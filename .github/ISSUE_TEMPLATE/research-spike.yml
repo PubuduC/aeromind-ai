@@ -1,0 +1,37 @@
+name: Research Spike
+description: "Describe research spike work and how to assess its outcome."
+title: "[SPIKE] "
+body:
+  - type: markdown
+    attributes:
+      value: "Search existing issues first. Use synthetic examples only. Explain any inapplicable impacts. Verify native parent links and project fields separately."
+  - type: textarea
+    id: research-question
+    attributes:
+      label: "Research question"
+    validations:
+      required: true
+  - type: input
+    id: timebox
+    attributes:
+      label: "Timebox"
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: "Alternatives"
+    validations:
+      required: true
+  - type: textarea
+    id: decision-criteria
+    attributes:
+      label: "Decision criteria"
+    validations:
+      required: true
+  - type: textarea
+    id: expected-output
+    attributes:
+      label: "Expected output"
+    validations:
+      required: true

@@ -1,0 +1,88 @@
+name: Epic
+description: "Describe epic work and how to assess its outcome."
+title: "[EPIC] "
+body:
+  - type: markdown
+    attributes:
+      value: "Search existing issues first. Use synthetic examples only. Explain any inapplicable impacts. Verify native parent links and project fields separately."
+  - type: textarea
+    id: objective
+    attributes:
+      label: "Objective"
+    validations:
+      required: true
+  - type: textarea
+    id: business-or-engineering-value
+    attributes:
+      label: "Business or engineering value"
+    validations:
+      required: true
+  - type: input
+    id: phase
+    attributes:
+      label: "Phase"
+      description: "Choose the roadmap phase from 0 through 6."
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: "Scope"
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: "Out of scope"
+    validations:
+      required: true
+  - type: textarea
+    id: expected-deliverables
+    attributes:
+      label: "Expected deliverables"
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: "Dependencies"
+      description: "Link blockers and state how they are resolved, or write none."
+    validations:
+      required: true
+  - type: textarea
+    id: architecture-considerations
+    attributes:
+      label: "Architecture considerations"
+    validations:
+      required: true
+  - type: textarea
+    id: security-considerations
+    attributes:
+      label: "Security considerations"
+    validations:
+      required: true
+  - type: textarea
+    id: risks-and-constraints
+    attributes:
+      label: "Risks and constraints"
+    validations:
+      required: true
+  - type: textarea
+    id: success-measures
+    attributes:
+      label: "Success measures"
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: "Acceptance criteria"
+      description: "Specify a check and the observable result that demonstrates success."
+    validations:
+      required: true
+  - type: textarea
+    id: related-documentation
+    attributes:
+      label: "Related documentation"
+    validations:
+      required: false

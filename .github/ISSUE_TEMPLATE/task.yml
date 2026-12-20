@@ -1,0 +1,59 @@
+name: Task
+description: "Describe task work and how to assess its outcome."
+title: "[TASK] "
+body:
+  - type: markdown
+    attributes:
+      value: "Search existing issues first. Use synthetic examples only. Explain any inapplicable impacts. Verify native parent links and project fields separately."
+  - type: input
+    id: parent-feature
+    attributes:
+      label: "Parent feature"
+      description: "Link the existing parent issue by number or URL."
+    validations:
+      required: true
+  - type: textarea
+    id: objective
+    attributes:
+      label: "Objective"
+    validations:
+      required: true
+  - type: textarea
+    id: implementation-scope
+    attributes:
+      label: "Implementation scope"
+    validations:
+      required: true
+  - type: textarea
+    id: affected-components
+    attributes:
+      label: "Affected components"
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: "Dependencies"
+      description: "Link blockers and state how they are resolved, or write none."
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: "Acceptance criteria"
+      description: "Specify a check and the observable result that demonstrates success."
+    validations:
+      required: true
+  - type: textarea
+    id: verification-evidence
+    attributes:
+      label: "Verification evidence"
+      description: "Specify a check and the observable result that demonstrates success."
+    validations:
+      required: true
+  - type: textarea
+    id: documentation-impact
+    attributes:
+      label: "Documentation impact"
+    validations:
+      required: true

@@ -1,0 +1,38 @@
+name: Technical Debt
+description: "Describe technical debt work and how to assess its outcome."
+title: "[DEBT] "
+body:
+  - type: markdown
+    attributes:
+      value: "Search existing issues first. Use synthetic examples only. Explain any inapplicable impacts. Verify native parent links and project fields separately."
+  - type: textarea
+    id: current-limitation
+    attributes:
+      label: "Current limitation"
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: "Impact"
+    validations:
+      required: true
+  - type: textarea
+    id: proposed-improvement
+    attributes:
+      label: "Proposed improvement"
+    validations:
+      required: true
+  - type: textarea
+    id: compatibility-risks
+    attributes:
+      label: "Compatibility risks"
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: "Verification"
+      description: "Specify a check and the observable result that demonstrates success."
+    validations:
+      required: true
