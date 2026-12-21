@@ -14,8 +14,8 @@ Proposed service map for [issue #16](https://github.com/PubuduC/aeromind-ai/issu
 | Agent Orchestrator | 1 | Interprets requests and coordinates response generation. It does not own airline policy or inventory decisions. | Run state and checkpoints are TBD. | Calls Airline Core APIs, later Knowledge Service and MCP tools. Validates model output before tool use. |
 | Airline Core | 1 | Authoritative owner of flight search, inventory and later reservation rules. | Airline domain records and migrations. | Exposes versioned APIs and later publishes approved domain events. |
 | Knowledge Service | 2 | Ingests approved policy content and retrieves evidence for answers. | Documents, provenance, chunks and vectors. | Exposes retrieval APIs. Does not authorize operational actions. |
-| MCP Tool Server | 3 | Exposes validated, authorized tools to agents. | Tool registry/configuration and audit ownership TBD. | Calls service APIs. It does not access their databases directly. |
-| Notification Service | 4 | Consumes notification requests and sends messages through approved channels. | Delivery and deduplication state TBD. | Consumes versioned events and calls provider adapters. |
+| MCP Tool Server | 3 | Exposes validated, authorized tools to agents. | Proposed service-owned PostgreSQL audit metadata; minimum fields and retention TBD in [ADR-0003](../03-adr/0003-service-data-ownership.md). Tool configuration is versioned; secrets are external. | Calls service APIs. It does not access their databases directly. |
+| Notification Service | 4 | Consumes notification requests and sends messages through approved channels. | Service-owned PostgreSQL delivery and deduplication state; retention and delivery semantics TBD in [ADR-0003](../03-adr/0003-service-data-ownership.md). | Consumes versioned events and calls provider adapters. |
 
 ## Ownership rules
 
