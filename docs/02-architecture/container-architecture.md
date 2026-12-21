@@ -24,6 +24,8 @@ flowchart LR
     ConversationDB[("Conversation-owned PostgreSQL<br/>Phase 2 plan")]
     CoreDB[("Airline Core-owned PostgreSQL<br/>Phase 1 plan")]
     KnowledgeDB[("Knowledge-owned PostgreSQL + pgvector<br/>Phase 2 plan")]
+    MCPAuditDB[("MCP-owned PostgreSQL audit metadata<br/>Phase 3 proposal; fields and retention TBD")]
+    NotificationDB[("Notification-owned PostgreSQL delivery and deduplication<br/>Phase 4 proposal; retention TBD")]
     Redis[("Redis cache<br/>Ownership and use TBD")]
     Broker[["Kafka or Redpanda<br/>Phase 4 choice TBD"]]
     LLM["External LLM provider<br/>TBD"]
@@ -44,6 +46,8 @@ flowchart LR
     Orchestrator -.->|"MCP client; Phase 3"| MCP
     Knowledge -->|"Own documents and vectors"| KnowledgeDB
     Core -->|"Own airline domain state"| CoreDB
+    MCP -->|"Redacted tool audit metadata"| MCPAuditDB
+    Notify -->|"Delivery and deduplication state"| NotificationDB
     Core -.->|"Versioned events, Phase 4"| Broker
     Broker -.->|"Notification consumer, Phase 4"| Notify
     Notify -.-> Email
