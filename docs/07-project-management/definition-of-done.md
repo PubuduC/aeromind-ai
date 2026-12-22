@@ -1,6 +1,6 @@
 # Definition of Done
 
-Use evidence for each applicable item. Explain exclusions and report failed or unavailable checks.
+Use evidence for each applicable item. Apply the change-specific [engineering quality standards](../05-development/quality-standards.md). Explain exclusions and report failed or unavailable checks.
 
 - [ ] The approved scope and every acceptance criterion have verification evidence.
 - [ ] Relevant tests, formatting, linting and documentation checks pass. Behavior tests distinguish success from a specific incorrect outcome. Regression checks include reproduction evidence or a documented limitation.
