@@ -15,3 +15,5 @@ AeroMind AI is a planned airline customer experience and operations platform. Ph
 Reserved directories cover backend services in `services/`, the portal in `apps/`, versioned interfaces in `contracts/`, deployment in `infrastructure/`, cross-service checks in `tests/`, synthetic fixtures in `data/synthetic/` and developer utilities in `scripts/`.
 
 Each future service owns its build, migrations, source and tests. Add verified startup and test commands when runnable components arrive.
+
+No repository license has been selected and no `LICENSE` file is present. See [contribution guidance](CONTRIBUTING.md) for the verified repository settings and pending decisions.
