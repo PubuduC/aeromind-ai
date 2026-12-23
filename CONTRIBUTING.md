@@ -5,3 +5,11 @@ Start with the [context index](docs/00-context/context-index.md). Search [existi
 Follow the [development workflow](docs/05-development/development-workflow.md) and [branch strategy](docs/05-development/git-workflow.md). Follow the [commit message convention](docs/05-development/git-workflow.md#commit-messages) when drafting commit or squash merge messages. Keep changes focused. Record what you verified, including skipped checks and their impact, in the [PR template](.github/PULL_REQUEST_TEMPLATE.md).
 
 For sensitive findings use the [security process](SECURITY.md).
+
+## Repository baseline
+
+As checked on 2026-12-23, `PubuduC/aeromind-ai` is public and `main` is the default branch. Issues, Projects and Wiki are enabled; Discussions are disabled. Merge commit, rebase and squash are enabled; auto-merge and delete-branch-on-merge are disabled. Recheck these settings when relying on them.
+
+No `LICENSE` file is present; the license choice is **TBD**. Do not describe the repository as licensed until the maintainer selects and adds a license.
+
+The `main` branch currently has no protection or ruleset. Recommended settings, pending owner approval, are to require pull requests, the `quality` check and resolved review conversations, and to block force pushes and branch deletion. The required approval count remains **TBD** until the reviewer model is confirmed. These are recommendations, not active controls.
