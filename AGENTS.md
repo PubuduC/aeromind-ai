@@ -65,7 +65,7 @@ Preserve existing issue numbers and parent-child relationships.
 9. Verify the Definition of Done.
 10. Report changes and verification evidence.
 
-Use OpenSpec for significant behavioral or architectural changes.
+Use OpenSpec for significant behavioral or architectural changes. Use the project OpenSpec skills to explore and plan changes, then apply tasks when the user's existing approval covers the completed plan. A proposal or successful validation alone does not authorize implementation. Seek further approval only when scope or risk changes materially or an action requires separate authorization. Validate proposals and current specs with the pinned CLI before reporting them ready or complete. See [the OpenSpec workflow](openspec/README.md) for setup and skill commands.
 
 ## 5. Architecture Guardrails
 

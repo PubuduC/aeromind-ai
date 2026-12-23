@@ -1,4 +1,7 @@
 {
+  "ignores": [
+    ".agents/skills/**/*.md"
+  ],
   "config": {
     "default": true,
     "MD013": false
