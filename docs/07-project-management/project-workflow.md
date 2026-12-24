@@ -26,7 +26,16 @@ Resume blocked work at the prior stage after rechecking entry conditions. Return
 
 ## Field ownership
 
-The planning lead selects Phase (0–6), Priority (P0 critical, P1 high, P2 medium, P3 low), release milestone and Sprint. Reserve P0 for critical blockers. Assign Sprint only to committed iteration work. Use Start Date and End Date for agreed scheduling.
+The planning lead selects Phase (0–6), Priority, release milestone and Sprint. Apply the following priority rubric to the issue's acceptance outcome and dependencies; phase, age and issue type alone do not determine priority.
+
+| Priority | Assign when | AeroMind example |
+| --- | --- | --- |
+| P0 — Critical | An active safety, security, legal or data-integrity risk requires immediate action, or a critical outcome has no safe workaround. | A confirmed path allows an unauthorized sensitive action or exposes another tenant's data. |
+| P1 — High | The work is required to accept a committed milestone outcome, deliver the initial flight-search journey, or unblock another P1 item. | A service, contract or test needed to run and verify the Phase 1 flight-search journey. |
+| P2 — Medium | The work is planned and valuable but does not block an accepted milestone outcome; a safe workaround or later delivery is available. | Portfolio evidence or provider federation beyond the unauthenticated synthetic-data MVP. |
+| P3 — Low | The work is an optional enhancement with no current acceptance or risk impact. | A convenience improvement that does not change required behavior or evidence. |
+
+Do not assign P0 merely because work is important or blocks a milestone. Record the concrete risk and absence of a safe workaround. Review priority when scope, dependencies, risk or milestone commitment changes. Keep the reason in the issue or planning discussion when a priority is disputed. Assign Sprint only to committed iteration work. Use Start Date and End Date for agreed scheduling.
 
 The work owner proposes Estimate, Component, Work Type and technical labels, and maintains evidence for Status. Before an item enters Ready, set Phase, Priority, Work Type and Component as required by the Definition of Ready. Assign Phase from the approved roadmap and native parent hierarchy. Triage blank Status values; use Backlog only after confirming the item is valid planned work. Use the primary owning component and label additional technologies. Reviewers confirm completion. Track epics through native sub-issue progress and acceptance evidence.
 
