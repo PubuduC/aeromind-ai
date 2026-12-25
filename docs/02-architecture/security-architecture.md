@@ -94,6 +94,10 @@ Before a service is considered ready, use synthetic cases to verify unauthentica
 
 Use [OWASP ASVS 5.0.0](https://asvs.owasp.org/) as the application security verification baseline and [OWASP API Security Top 10 (2023)](https://owasp.org/www-project-api-security/) to review API risks, including object-level authorization, broken authentication, unrestricted resource consumption and unsafe API consumption. Map applicable checks to service-specific acceptance criteria; do not treat these references as a substitute for the threat review.
 
+## Multi-provider identity federation
+
+The proposed provider-neutral design for Google Identity Platform and Microsoft Entra External ID is recorded in [ADR-0004](../03-adr/0004-multi-provider-identity-federation.md) and tracked by [issue #220](https://github.com/PubuduC/aeromind-ai/issues/220). It is a design proposal, not implemented authentication. The gateway is the first-party federation boundary; customer-facing sign-in uses OIDC Authorization Code with PKCE. Provider-specific token profiles must be validated against configured issuer, audience, signature, expiry and tenant before producing an internal principal context. Resource-owning services retain final object and business authorization. Direct SAML at the gateway is not in the baseline; SAML federation may terminate at a supported upstream provider and must be revisited if a customer requires direct support.
+
 ## Open decisions
 
 - Customer and workforce identity providers, authentication flows, roles, scopes and account recovery.
@@ -102,6 +106,7 @@ Use [OWASP ASVS 5.0.0](https://asvs.owasp.org/) as the application security veri
 - Human approval policy, separation of duties and emergency access.
 - Central audit aggregation, tamper evidence, retention and incident alert owners.
 - Broker authentication, authorization, topic ACLs and event data classification.
+- Identity-federation decisions still requiring named owners: customer versus workforce journeys and workforce provider, tenant-to-issuer configuration ownership, account lifecycle and linking, MFA assurance/step-up mapping, and audit retention. See ADR-0004.
 
 ## References
 
