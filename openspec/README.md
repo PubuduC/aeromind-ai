@@ -4,7 +4,7 @@
 
 OpenSpec is initialized with project-scoped skills for Codex, Claude Code, and GitHub Copilot. The skills share `.agents/skills/`; Claude Code has links under `.claude/skills/`. GitHub Copilot cloud-agent files were not generated. Restart the relevant IDE or reload skills after checkout.
 
-The selected CLI baseline is **OpenSpec v2.4.1**. The pinned CLI reported `2.4.1` and initialized this repository with the default `spec-driven` schema. No active behavior specifications are currently claimed. The initial service-spec scope remains TBD and must follow approved product requirements and architecture.
+The selected CLI baseline is **OpenSpec v2.4.1**. The pinned CLI reported `2.4.1` and initialized this repository with the default `spec-driven` schema. The initial base-spec scope is the Phase 1 synthetic-data flight-search journey, recorded in [`specs/flight-search/spec.md`](specs/flight-search/spec.md). It describes an approved target requirement; it does not claim the behavior is implemented. Other service capabilities remain outside the initial baseline.
 
 The project skills require the `openspec` CLI on `PATH`. Install the pinned package version for local skill use:
 
@@ -40,7 +40,9 @@ Validate all current specs and changes with the pinned CLI:
 npx --yes @fission-ai/openspec@2.4.1 validate --all --strict
 ```
 
-The validation completed successfully and printed `No items found to validate.` This confirms the CLI ran, but there are no behavior specs or changes for it to validate yet. The existing PR workflow does not run OpenSpec validation. A CI check remains separate work and should be added after the pinned command is verified in a clean checkout.
+The pinned CLI was reproduced in a clean checkout created from the committed repository tree before the initial flight-search spec was added. `npx --yes @fission-ai/openspec@2.4.1 --version` reported `2.4.1`; strict validation exited successfully and printed `No items found to validate.` The current checkout validates the new flight-search spec successfully with `npx --yes @fission-ai/openspec@2.4.1 validate --all --strict`. The existing PR workflow does not run OpenSpec validation; adding CI validation remains separate work.
+
+Optional generated workflows (`verify`, `continue`, `new`, `ff`, `bulk-archive`, `onboard`) are not configured. The installed project skills cover exploration, proposal, approved implementation, updates, spec synchronization and archival. Reconsider the optional workflows when a concrete contributor need justifies them.
 
 ## Change lifecycle
 

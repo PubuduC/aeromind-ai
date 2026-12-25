@@ -1,23 +1,23 @@
 # Current state
 
-Snapshot verified on 24 December 2026 against GitHub and repository revision `3ad0f33` on `main`. The source checkout may contain newer working changes; verify the live Project before relying on planning fields.
+Snapshot refreshed on 25 December 2026 against repository revision `9687a1d` on `main` and live issue state. Verify the live GitHub Project before relying on planning fields.
 
 ## Repository
 
 - The repository contains product requirements, architecture views and ADRs, development and governance standards, agent instructions, issue forms and a pull request template.
 - The target polyglot service and app directories are scaffolding. There are no initialized application services, service build manifests, runnable application tests, or local deployment stack.
 - A PR quality workflow exists. It checks repository documentation and metadata; it does not build or test application services.
-- OpenSpec v2.4.1 is configured with project-scoped agent workflows. Strict validation ran successfully and reported `No items found to validate`; no behavior specifications or changes exist yet. A clean-checkout reproduction remains unverified.
+- OpenSpec v2.4.1 is configured with project-scoped agent workflows. Clean-checkout setup validation passed before the initial flight-search spec was added; the current checkout validates that spec successfully. Optional generated workflows remain unconfigured pending a concrete need; see [OpenSpec workflow](../../openspec/README.md).
 - The competency evidence document was added in merged PR #219. It defines a provisional project role profile from the target architecture and distinguishes planned work from demonstrated evidence. No external job description has been supplied.
 
 ## Phase 0 governance roll-up
 
-GitHub issues and Project 2 remain authoritative for work status. This dated summary records the evidence and open conditions found during the 24 December review.
+GitHub issues and Project 2 remain authoritative for work status. This dated summary records the issue and repository evidence checked on 25 December; project field values were not refreshed in this pass.
 
 | Epic | Completed evidence | Open work and disposition |
 | --- | --- | --- |
-| [#1 Project Governance & Documentation](https://github.com/PubuduC/aeromind-ai/issues/1) | Product vision, personas, functional and non-functional requirements, Git workflow, issue/PR templates, and project competency evidence are documented. Issues #5–8, #10–11 and #4 are closed. PRs #217–#219 and #223 are merged. PR #223 closed #4 after the priority rubric and 80 Phase 0/1 priorities were integrated (74 P1, 6 P2: #9, #18, #31, #37, #220 and #221); Project Status for #4 is Done. The #13 instruction review found no conflict: all assistants defer to AGENTS.md; unapproved pushes are prohibited; secrets are prohibited; failed or skipped applicable checks must be reported and cannot support a completion claim. | Epic remains open. #3 is open because the repository license has not been selected. #9 is open and In Review on PR #224; its initial matrix was delivered by PR #219. PR #224 adds explicit issue and artifact links, evidence classes and project-profile provenance. #12 remains open pending approved base-spec scope and clean-checkout validation. #13's review evidence is ready for maintainer acceptance; its GitHub issue remains open. |
-| [#2 System Architecture & Engineering Standards](https://github.com/PubuduC/aeromind-ai/issues/2) | System context, container architecture, service catalog, technology and repository ADRs, data ownership, interface standards, security architecture, local development and quality standards are documented. Issues #14–21 are closed. | Epic remains open. #220, multi-provider identity federation design, is open under this epic and has Phase 0 milestone `v0.0.1`. Provider and federation decisions remain planned design work; no identity service integration is implemented. |
+| [#1 Project Governance & Documentation](https://github.com/PubuduC/aeromind-ai/issues/1) | Product vision, personas, functional and non-functional requirements, Git workflow, issue/PR templates, project competency evidence and the Apache-2.0 license are documented. Issues #3–8, #10–11 and #13 are closed. PRs #217–#219, #223 and #224 are merged. | Epic remains open. #12 has clean-checkout validation and the approved Phase 1 flight-search base spec; remaining OpenSpec CI integration is separate work. |
+| [#2 System Architecture & Engineering Standards](https://github.com/PubuduC/aeromind-ai/issues/2) | System context, container architecture, service catalog, technology and repository ADRs, data ownership, interface standards, security architecture, local development and quality standards are documented. Issues #14–21 are closed. | Epic remains open. #220, multi-provider identity federation design, is open under this epic and has Phase 0 milestone `v0.0.1`. ADR-0004 records the proposed provider-neutral design and verification plan with role owners assigned to remaining decisions. Architecture and security review remain open; no identity integration is implemented. |
 
 The Phase 0 milestone is not complete while these issues and decisions remain open. Merged documentation PRs are evidence of repository changes, but they do not automatically close GitHub issues or satisfy unresolved acceptance criteria.
 
@@ -27,10 +27,7 @@ The polyglot microservices architecture is a target design, not an implemented p
 
 ## Next decisions and work
 
-1. Select and record the repository license before completing #3.
-2. Review and merge PR #224 to complete #9; keep its issue open until integration.
-3. Approve the initial behavior-spec scope for #12, then add the specifications and reproduce strict validation in a clean checkout.
-4. Have a maintainer accept the #13 guardrail review and reflect that evidence in the issue.
-5. Decide the provider-neutral federation design in #220 before implementing provider integrations.
+1. Complete the Phase 1 flight-search work against the approved OpenSpec baseline; no application services are implemented yet.
+2. Review and approve the proposed ADR-0004 design before implementing provider integrations in #220.
 
 Refresh this snapshot when verified repository capability or governance decisions change. Update the date and revision, and distinguish merged evidence from open planning work.

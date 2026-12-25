@@ -16,4 +16,4 @@ Reserved directories cover backend services in `services/`, the portal in `apps/
 
 Each future service owns its build, migrations, source and tests. Add verified startup and test commands when runnable components arrive.
 
-No repository license has been selected and no `LICENSE` file is present. See [contribution guidance](CONTRIBUTING.md) for the verified repository settings and pending decisions.
+The repository is licensed under [Apache-2.0](LICENSE). See [contribution guidance](CONTRIBUTING.md) for repository settings and contribution guidance.
